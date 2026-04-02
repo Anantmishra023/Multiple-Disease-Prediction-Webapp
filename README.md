@@ -8,17 +8,23 @@ Diabetes
 Heart Disease
 Lung Cancer
 General Disease (based on symptoms)
+
+
 📊 Real-time prediction using trained ML models
 🧠 Uses multiple algorithms (XGBoost, Scikit-learn models)
 💻 Interactive UI built with Streamlit
 📁 Clean project structure with modular code
 📈 Displays results with insights and precautions
+
+
 🛠️ Tech Stack
 Frontend: Streamlit
 Backend: Python
 Machine Learning: Scikit-learn, XGBoost
 Libraries: Pandas, NumPy, Joblib
 Models: Pre-trained .sav and .json ML models
+
+
 📂 Project Structure
 Multiple-Disease-Prediction-Webapp/
 │
@@ -31,6 +37,8 @@ Multiple-Disease-Prediction-Webapp/
 │
 ├── code/PIMA/                 # ML training pipeline
 └── README.md
+
+
 ⚙️ How It Works
 User inputs health data (symptoms or medical parameters)
 Input is processed into model-compatible format
@@ -39,6 +47,7 @@ System displays:
 Prediction result
 Confidence level
 Description & precautions
+
 🧪 ML Models Used
 XGBoost (General disease prediction)
 Random Forest / Logistic Regression (Diabetes, Heart, etc.)
@@ -54,11 +63,13 @@ cd Frontend
 streamlit run app2.py
 4️⃣ Open in Browser
 http://localhost:8501
+
 📊 Example Use Cases
 Early disease risk prediction
 Educational ML project
 Healthcare data analysis practice
 Portfolio project for data science roles
+
 ⚠️ Disclaimer
 
 This application is for educational purposes only and should not be used as a substitute for professional medical advice.
@@ -69,6 +80,7 @@ Improve model accuracy
 Deploy on cloud (AWS / Heroku)
 Add user authentication
 Store prediction history
+
 👨‍💻 Author
 
 Anant Mishra
