@@ -1,5 +1,7 @@
 """Aegis Health Atlas: unique multi-disease prediction frontend."""
 
+from pathlib import Path
+
 import joblib
 import pandas as pd
 import streamlit as st
@@ -8,6 +10,9 @@ from streamlit_option_menu import option_menu
 
 from ml_code.DiseaseModel import DiseaseModel
 from ml_code.helper import prepare_symptoms_array
+
+
+BASE_DIR = Path(__file__).resolve().parent
 
 
 st.set_page_config(
@@ -21,14 +26,14 @@ st.set_page_config(
 @st.cache_resource
 def load_models():
     return {
-        "diabetes": joblib.load("models/diabetes_model.sav"),
-        "heart": joblib.load("models/heart_disease_model.sav"),
-        "lung": joblib.load("models/lung_cancer_model.sav"),
-        "parkinson": joblib.load("models/parkinsons_model.sav"),
-        "breast": joblib.load("models/breast_cancer.sav"),
-        "chronic_kidney": joblib.load("models/chronic_model.sav"),
-        "hepatitis": joblib.load("models/hepititisc_model.sav"),
-        "liver": joblib.load("models/liver_model.sav"),
+        "diabetes": joblib.load(BASE_DIR / "models/diabetes_model.sav"),
+        "heart": joblib.load(BASE_DIR / "models/heart_disease_model.sav"),
+        "lung": joblib.load(BASE_DIR / "models/lung_cancer_model.sav"),
+        "parkinson": joblib.load(BASE_DIR / "models/parkinsons_model.sav"),
+        "breast": joblib.load(BASE_DIR / "models/breast_cancer.sav"),
+        "chronic_kidney": joblib.load(BASE_DIR / "models/chronic_model.sav"),
+        "hepatitis": joblib.load(BASE_DIR / "models/hepititisc_model.sav"),
+        "liver": joblib.load(BASE_DIR / "models/liver_model.sav"),
     }
 
 
@@ -491,7 +496,7 @@ elif selected == "Lung Cancer Prediction":
     ])
 
     try:
-        lung_data = pd.read_csv("data/lung_cancer.csv")
+        lung_data = pd.read_csv(BASE_DIR / "data/lung_cancer.csv")
         lung_data["GENDER"] = lung_data["GENDER"].map({"M": "Male", "F": "Female"})
     except FileNotFoundError:
         st.error("Missing file: data/lung_cancer.csv")
